@@ -35,8 +35,8 @@ Review the de-identified transaction sample that Jurijs agreed to share at the [
 ## Actions
 
 - [x] Prepare a project charter formalizing the project's scope and objectives - Jurijs - [project charter](../project_charter.md)
-- [ ] Agree on the exact indicators and fields to request for the extended sample - team
-- [ ] Extend the sample with the agreed indicators - Jurijs
+- [x] Agree on the exact indicators and fields to request for the extended sample - team - see the [2026-10-29 meeting](2026-10-29-dataset-fields.md) and [ante-research#16](https://github.com/ante-rg/ante-research/issues/16)
+- [x] Extend the sample with the agreed indicators - Jurijs - released as [`tsi-100-v1`](https://github.com/ante-rg/ante-research/releases/tag/tsi-100-v1)
 - [x] Agree on the final role split - team - recorded in the [project charter](../project_charter.md#team-and-decision-rights)
 
 ## Risks and Feedback

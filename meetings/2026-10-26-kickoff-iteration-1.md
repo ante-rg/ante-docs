@@ -59,14 +59,14 @@ Kick off the project after the proposal was submitted. With roles already assign
 
 ## Actions
 
-- [ ] Review the linked research papers and hypotheses H1-H3, and report whether the relationships hold in our data and can be exploited - Andrejs
+- [x] Review the linked research papers and hypotheses H1-H3, and report whether the relationships hold in our data and can be exploited - Andrejs - [ante-research#27](https://github.com/ante-rg/ante-research/issues/27), [Literature-to-Data Comparison](https://github.com/ante-rg/ante-research/blob/main/docs/literature-to-data-comparison.md)
 - [ ] Review the linked research papers and hypotheses H4-H5 and report whether the relationships hold in our data and can be exploited - Daniils
-- [ ] Export the self-exclusion data and propose the initial data format for exploration - Jurijs - [ante-research#17](https://github.com/ante-rg/ante-research/issues/17)
-- [ ] Assess the dataset's fields (whether they can be aggregated and whether other useful fields should be exported from the platform's database) and audit the data's overall quality - Arturs - [ante-research#16](https://github.com/ante-rg/ante-research/issues/16)
-- [ ] Choose the technology stack for the application and create a preliminary design of its backend and frontend architecture - Volodymyr - [ante-app#8](https://github.com/ante-rg/ante-app/issues/8)
+- [x] Export the self-exclusion data and propose the initial data format for exploration - Jurijs - [ante-research#17](https://github.com/ante-rg/ante-research/issues/17)
+- [x] Assess the dataset's fields (whether they can be aggregated and whether other useful fields should be exported from the platform's database) and audit the data's overall quality - Arturs - [ante-research#16](https://github.com/ante-rg/ante-research/issues/16)
+- [x] Choose the technology stack for the application and create a preliminary design of its backend and frontend architecture - Volodymyr - [ante-app#8](https://github.com/ante-rg/ante-app/issues/8)
 - [ ] Finish the [data management plan](../data_management_plan.md) - Jurijs (due 2026-10-29) - [ante-docs#5](https://github.com/ante-rg/ante-docs/issues/5)
 - [x] Clean stale backlog items and prepare the tasks for the first iteration - Daniils (due 2026-10-29)
-- [ ] Make it possible to see who is currently responsible for each task (for example, the reviewer) on the GitHub Project board - Daniils
+- [x] Make it possible to see who is currently responsible for each task (for example, the reviewer) on the GitHub Project board - Daniils - resolved by changing the task's assignees to whoever is currently responsible, as GitHub offers no better way to show this for now
 - [x] Link each task to its corresponding documents in the repository - Daniils
 
 ## Risks and Feedback
