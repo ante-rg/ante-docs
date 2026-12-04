@@ -3,18 +3,18 @@
 This record summarizes what each member actually contributed to the project, with links to public evidence.
 
 - **Record Owner:** Daniils
-- **Last Updated:** 2026-10-20
-- **Update Frequency:** At each iteration review
+- **Last Updated:** 2026-12-05
+- **Update Frequency:** Once, at the end of the project
 
 ## Summary
 
-| Member                 | Roles                                | Active from | Cards owned | PRs authored | Meetings attended | Confirmed |
-| ---------------------- | ------------------------------------ | ----------- | :---------: | :----------: | :---------------: | :-------: |
-| Jurijs Kaminskis       | Product Owner, Business Intelligence | -           |      0      |      0       |         0         |    No     |
-| Daniils Buts           | Process Expert, Data Scientist       | -           |      0      |      0       |         0         |    No     |
-| Andrejs Fjodorovs      | Lead Data Scientist                  | -           |      0      |      0       |         0         |    No     |
-| Arturs Greķe           | Data Engineer                        | -           |      0      |      0       |         0         |    No     |
-| Volodymyr Stishkovskyi | Software Developer, ML Engineer      | -           |      0      |      0       |         0         |    No     |
+| Member                 | Roles                                | Active from | Cards owned | Meetings attended | Confirmed |
+| ---------------------- | ------------------------------------ | ----------- | :---------: | :---------------: | :-------: |
+| Jurijs Kaminskis       | Product Owner, Business Intelligence | -           |      0      |         0         |    No     |
+| Daniils Buts           | Process Expert, Data Scientist       | -           |      0      |         0         |    No     |
+| Andrejs Fjodorovs      | Lead Data Scientist                  | -           |      0      |         0         |    No     |
+| Arturs Greķe           | Data Engineer                        | -           |      0      |         0         |    No     |
+| Volodymyr Stishkovskyi | Software Developer, ML Engineer      | -           |      0      |         0         |    No     |
 
 ## Members
 
@@ -63,8 +63,8 @@ Add one row per contribution, newest at the bottom. Keep descriptions to one lin
 
 | Date       | Type     | Contribution                                       | Evidence                             |
 | ---------- | -------- | -------------------------------------------------- | ------------------------------------ |
-| YYYY-MM-DD | Software | Implemented 7- and 30-day feature windows          | #12, PR #34                          |
-| YYYY-MM-DD | Review   | Reviewed leakage checks in the pipeline            | PR #35                               |
+| YYYY-MM-DD | Software | Implemented 7- and 30-day feature windows          | #12                                  |
+| YYYY-MM-DD | Review   | Reviewed leakage checks in the pipeline            | #13                                  |
 | YYYY-MM-DD | Coord.   | Took notes at the data and label decision meeting  | [note](meetings/YYYY-MM-DD-topic.md) |
 
 When a member confirms their entries, set "Confirmed by member" to "Yes (YYYY-MM-DD)" and update the summary table.
