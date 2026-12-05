@@ -10,7 +10,7 @@
 
 ## Purpose
 
-Kick off the project after the proposal was submitted. With roles already assigned in the [project charter](../project_charter.md#team-and-decision-rights), the meeting had two goals: brief the team on the [methodology](../methodology.md) (the GitHub Project board, the repository structure, and the intended DDS process), and plan the work for the first iteration.
+Kick off the project after the proposal was submitted. With roles already assigned in the [project charter](../project_charter.md#5-team-and-responsibilities), the meeting had two goals: brief the team on the [methodology](../methodology.md) (the GitHub Project board, the repository structure, and the intended DDS process), and plan the work for the first iteration.
 
 ## Observations
 
