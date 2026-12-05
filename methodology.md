@@ -69,7 +69,7 @@ Following Kanban, the team limits how much work is in progress at once. Starting
 
 ## Our GitHub Project
 
-All work is tracked in the [Ante GitHub Project](https://github.com/orgs/ante-rg/projects/1). Issues may live in any of the organization's repositories (`ante-docs`, `ante-research`, `ante-app`) and are added to the project automatically by the issue templates.
+All work is tracked in the [Ante GitHub Project](https://github.com/orgs/ante-rg/projects/1). Issues may live in any of the organization's repositories (`ante-docs`, `ante-research`, `data-preparation`, `ante-app`) and are added to the project automatically by the issue templates.
 
 ### Items and Tasks
 
