@@ -36,6 +36,8 @@ Note that under our process, the backlog is prioritized naturally by the team ba
 
 ### Tracks
 
+The work is split into parallel tracks, each covering one or more work packages from the [project plan](project_plan.md):
+
 | Track       | Covers                                                  | Work packages |
 | ----------- | ------------------------------------------------------- | ------------- |
 | Team        | Planning, documentation, data governance, and synthesis | WP1, WP2, WP6 |
@@ -117,6 +119,8 @@ The work is split into repositories by concern, each mostly owned by one track. 
 
 ### Fields
 
+The project's board uses the following fields for GitHub issues:
+
 | Field        | Applies to         | Description                                                        |
 | ------------ | ------------------ | ------------------------------------------------------------------ |
 | Status       | Items, Tasks       | `Backlog` / `In Progress` / `Done`                                 |
@@ -129,6 +133,8 @@ The work is split into repositories by concern, each mostly owned by one track. 
 While DDS also defines **value**, **effort**, and **probability of success** estimates for backlog prioritization, we deliberately omit them because items and tasks are prioritized continuously by the team based on capability, not by the Product Owner.
 
 ### Views
+
+The project's board contains multiple pre-defined views supporting our process:
 
 | View               | Shows                                                                            | Used for                           |
 | ------------------ | -------------------------------------------------------------------------------- | ---------------------------------- |
