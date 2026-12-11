@@ -1,70 +1,461 @@
 # Ante Iteration Log
 
-This log records Data Driven Scrum iterations and any received feedback.
+This log records the project iterations and any received feedback.
 
 - **Log Owner:** Daniils
-- **Last Updated:** 2026-10-20
-- **Update Frequency:** When an iteration ends; after each review or retrospective
+- **Last Updated:** 2026-12-11
+- **Update Frequency:** When an iteration ends; after each review
 
 ## Iterations
 
-| ID  | Purpose                | Start | End | Items | Outcome |
-| --- | ---------------------- | ----- | --- | ----- | ------- |
-| -   | No iterations recorded | -     | -   | -     | -       |
+| ID | Purpose                                                       | Track          | Start      | End        | Outcome  |
+| -- | ------------------------------------------------------------- | -------------- | ---------- | ---------- | -------- |
+| I0 | Choose the topic, scope, and process, and submit the proposal | Team           | 2026-09-29 | 2026-10-26 | Continue |
+| I1 | Set up the application and build a walking skeleton           | Application    | 2026-10-20 | 2026-11-16 | Continue |
+| I2 | Assess the sample fields and agree on the full export         | Data, Research | 2026-10-26 | 2026-10-29 | Continue |
+| I3 | Extract and deliver the full export                           | Data           | 2026-10-30 | 2026-11-19 | Continue |
+| I4 | Validate and explore the full export, and pilot features      | Data           | 2026-11-11 | 2026-11-25 | Pivot    |
+| I5 | Serve interim scores and add the review workflow              | Application    | 2026-11-13 | 2026-11-25 | Continue |
+| I6 | Explore candidate labels and an evaluation cohort             | Research       | 2026-11-22 | 2026-11-29 | Continue |
+| I7 | Build session-based features and hand them over               | Data           | 2026-11-25 | 2026-11-29 | Continue |
 
-<!--
-Copy this block for each iteration, newest at the bottom. Add one item section per backlog item.
+### I0 - Inception - 2026-09-29 to 2026-10-26
 
-### I01 - <Short title> - YYYY-MM-DD to YYYY-MM-DD
+**Goal:** Agree on a topic, scope, and way of working, and submit the project proposal.
 
-**Question:** The question this iteration answers, in full.
+**Participants:** Team · **Track:** Team · **Status:** Done · **Outcome:** Continue
 
-**Participants:** ... · **Status:** In progress | Done (PO confirmed YYYY-MM-DD) · **Outcome:** Continue | Pivot | Stop
+**Work:**
 
-#### #12 - <Item title>
+- Chose the online casino domain and the topic of detecting behavior that leads to gambling harm ([2026-09-29 meeting](meetings/2026-09-29-project-topic.md)).
+- Reviewed Jurijs's first transaction sample, agreed to deliver a documented process with an MVP rather than a general-purpose model, and adopted DDS ([2026-10-06 meeting](meetings/2026-10-06-scope-and-roles.md)).
+- Wrote and submitted the [proposal](proposal.md), with the comparison of existing tools and the literature search ([ante-docs#1][ante-docs#1], [#3][ante-docs#3], [#4][ante-docs#4]).
+- Drafted the [project charter](project_charter.md), [project plan](project_plan.md), [methodology](methodology.md), [risk register](risk_register.md), and [data management plan](data_management_plan.md) ([ante-docs#2][ante-docs#2], [#5][ante-docs#5]).
+- Set up the GitHub organization, board, and issue templates.
+- Jurijs released the 100-account [TSI-100 sample][tsi-100-v1] ([ante-research#14][ante-research#14]).
+- Seeded the backlog with hypotheses H1 to H6 ([ante-research#2][ante-research#2] to [#6][ante-research#6], [#11][ante-research#11]), the questions [#15][ante-research#15], [#22][ante-research#22], and [#25][ante-research#25], and user stories US1 to US4 ([ante-app#1][ante-app#1], [#2][ante-app#2], [#6][ante-app#6], [#7][ante-app#7]).
+- Held the kickoff meeting ([ante-docs#6][ante-docs#6], [2026-10-26 meeting](meetings/2026-10-26-kickoff-iteration-1.md)).
 
-**Owner:** ...
+**Observations:**
 
-**Create:**
+- The first sample held transactions only, with no indicator that could serve as a harm label.
+- Self-exclusion can be extracted, but the team considers it an unreliable proxy for harm.
 
-- What was built or prepared.
+**Analysis and decisions:**
 
-**Observe:**
+- The literature hypotheses stay as the basis for exploration and for the rule baseline.
+- The label will be derived later from behavioral markers combined with self-exclusion.
+- The dashboard's users are the casino's own staff.
 
-- What was observed, with links to commits, tests, or analysis
+**Next:** I2 (field sufficiency), planned at the kickoff meeting.
 
-**Analyze:**
+**Cards:**
 
-- What the observations mean and how confident we are.
+- [ante-docs#2][ante-docs#2] Finalize project charter
+- [ante-docs#3][ante-docs#3] Compare existing tools and products
+- [ante-docs#4][ante-docs#4] Search for related literature on problematic gambling behavior and its prediction
+- [ante-docs#5][ante-docs#5] Finalize the data management plan
+- [ante-docs#6][ante-docs#6] Hold a project kickoff meeting
+- [ante-research#14][ante-research#14] Provide de-identified test sample
 
-**Iteration decision / next cards:** What was decided, and the cards it leads to (#15, #16).
--->
+[ante-docs#1]: <https://github.com/ante-rg/ante-docs/issues/1>
+[ante-docs#3]: <https://github.com/ante-rg/ante-docs/issues/3>
+[ante-docs#4]: <https://github.com/ante-rg/ante-docs/issues/4>
+[ante-docs#2]: <https://github.com/ante-rg/ante-docs/issues/2>
+[ante-docs#5]: <https://github.com/ante-rg/ante-docs/issues/5>
+[ante-docs#6]: <https://github.com/ante-rg/ante-docs/issues/6>
+[tsi-100-v1]: <https://github.com/ante-rg/ante-research/releases/tag/tsi-100-v1>
+[ante-research#14]: <https://github.com/ante-rg/ante-research/issues/14>
+[ante-research#2]: <https://github.com/ante-rg/ante-research/issues/2>
+[ante-research#6]: <https://github.com/ante-rg/ante-research/issues/6>
+[ante-research#11]: <https://github.com/ante-rg/ante-research/issues/11>
+[ante-research#15]: <https://github.com/ante-rg/ante-research/issues/15>
+[ante-research#22]: <https://github.com/ante-rg/ante-research/issues/22>
+[ante-research#25]: <https://github.com/ante-rg/ante-research/issues/25>
+[ante-app#1]: <https://github.com/ante-rg/ante-app/issues/1>
+[ante-app#2]: <https://github.com/ante-rg/ante-app/issues/2>
+[ante-app#6]: <https://github.com/ante-rg/ante-app/issues/6>
+[ante-app#7]: <https://github.com/ante-rg/ante-app/issues/7>
 
-## Reviews and Retrospectives
+### I1 - Application foundation - 2026-10-20 to 2026-11-16
 
-Iteration reviews are held weekly and retrospectives at the end of each Product Increment, separately from iterations. Each one has its own note in [meetings](meetings/README.md).
+**Goal:** Have an application that can be built, deployed, and demonstrated end to end before any model exists.
 
-| Date                 | Type | Iterations covered | Note |
-| -------------------- | ---- | ------------------ | ---- |
-| No meetings recorded | -    | -                  | -    |
+**Participants:** Volodymyr · **Track:** Application · **Status:** Done · **Outcome:** Continue
+
+**Work:**
+
+- Chose the stack and scaffolded the repository ([ante-app#8][ante-app#8]), and wrote the [architecture](app/architecture.md) and [frontend decisions](app/frontend-decisions.md).
+- Set up the team server and continuous deployment ([ante-app#10][ante-app#10]).
+- Built the replay schema, the synthetic artifacts generator, and the artifacts loader ([ante-app#11][ante-app#11], [#12][ante-app#12], [#13][ante-app#13]).
+- Built the read API, the app shell with the review queue, and the player case ([ante-app#15][ante-app#15], [#16][ante-app#16], [#17][ante-app#17]).
+
+**Observations:**
+
+- The dashboard runs end to end on a synthetic `artifacts/dummy-v0/` set.
+- The artifacts folder format is what the application needs from the data science work.
+
+**Analysis and decisions:**
+
+- The artifacts folder became the contract between the research and application tracks.
+- The data has no calendar dates in TSI-100, so the API uses days since each player's first event.
+
+**Next:** The remaining MVP tasks were created on 2026-11-10 ([ante-app#14][ante-app#14] to [#26][ante-app#26]), along with [ante-research#31][ante-research#31] to agree the artifacts contract.
+
+**Cards:**
+
+- [ante-app#8][ante-app#8] Choose the MVP stack and set up the app repository
+- [ante-app#10][ante-app#10] Set up the team server and continuous deployment
+- [ante-app#11][ante-app#11] Database schema for replay data
+- [ante-app#12][ante-app#12] Synthetic artifacts generator
+- [ante-app#13][ante-app#13] Artifacts loader with strict validation
+- [ante-app#15][ante-app#15] Read API: replay, queue, player and timeline
+- [ante-app#16][ante-app#16] Web: app shell, replay day and review queue
+- [ante-app#17][ante-app#17] Web: player case with the day timeline
+
+[ante-app#8]: <https://github.com/ante-rg/ante-app/issues/8>
+[ante-app#10]: <https://github.com/ante-rg/ante-app/issues/10>
+[ante-app#11]: <https://github.com/ante-rg/ante-app/issues/11>
+[ante-app#12]: <https://github.com/ante-rg/ante-app/issues/12>
+[ante-app#13]: <https://github.com/ante-rg/ante-app/issues/13>
+[ante-app#15]: <https://github.com/ante-rg/ante-app/issues/15>
+[ante-app#16]: <https://github.com/ante-rg/ante-app/issues/16>
+[ante-app#17]: <https://github.com/ante-rg/ante-app/issues/17>
+[ante-app#14]: <https://github.com/ante-rg/ante-app/issues/14>
+[ante-app#26]: <https://github.com/ante-rg/ante-app/issues/26>
+[ante-research#31]: <https://github.com/ante-rg/ante-research/issues/31>
+
+### I2 - Field sufficiency - 2026-10-26 to 2026-10-29
+
+**Question:** What must the full dataset export contain for analysis and model training?
+
+**Participants:** Arturs, Andrejs, Jurijs, Daniils · **Track:** Data, Research · **Status:** Done · **Outcome:** Continue
+
+**Work:**
+
+- Arturs assessed the TSI-100 fields and four ways of preparing the data: aggregated statistics, time series features, sequential pattern mining, and hidden Markov models ([ante-research#16][ante-research#16]).
+- Andrejs reviewed the literature behind H1 to H5 ([ante-research#27][ante-research#27]) and wrote the TSI-100 [data description][data-description], [literature-to-data comparison][literature-to-data-comparison], and [feature readiness plan][feature-readiness-and-exploratory-analysis-plan].
+- Daniils summarized the nine core markers of harm in EN 18144.
+
+**Observations:**
+
+- All four data preparation approaches can be built from the same raw events, as long as each player's chronological sequence is kept.
+- The literature supports the behavioral markers behind the hypotheses (deposit frequency, stake variability, activity pace).
+- In TSI-100, payment timestamps are technical rather than behavioral, and zero balances mostly come from non-player game-state rows.
+
+**Analysis and decisions:**
+
+- The full export uses two tables, `players` and `player_events`, with raw chronological events, self-exclusions, and no precomputed features ([2026-10-29 meeting](meetings/2026-10-29-dataset-fields.md)).
+- The hypotheses were simplified to stay open-ended until the data is explored.
+
+**Next:** I3, in which Jurijs prepares the full export ([ante-research#17][ante-research#17]). Andrejs's research added [ante-research#28][ante-research#28], [#29][ante-research#29], and [#30][ante-research#30] to the backlog.
+
+**Cards:**
+
+- [ante-research#16][ante-research#16] Compare the dataset fields against hypotheses and domain knowledge
+- [ante-research#27][ante-research#27] Review the hypotheses' literature sources against our problem
+
+[ante-research#16]: <https://github.com/ante-rg/ante-research/issues/16>
+[ante-research#27]: <https://github.com/ante-rg/ante-research/issues/27>
+[data-description]: <https://github.com/ante-rg/ante-research/blob/main/docs/data-description.md>
+[literature-to-data-comparison]: <https://github.com/ante-rg/ante-research/blob/main/docs/literature-to-data-comparison.md>
+[feature-readiness-and-exploratory-analysis-plan]: <https://github.com/ante-rg/ante-research/blob/main/docs/feature-readiness-and-exploratory-analysis-plan.md>
+[ante-research#17]: <https://github.com/ante-rg/ante-research/issues/17>
+[ante-research#28]: <https://github.com/ante-rg/ante-research/issues/28>
+[ante-research#29]: <https://github.com/ante-rg/ante-research/issues/29>
+[ante-research#30]: <https://github.com/ante-rg/ante-research/issues/30>
+
+### I3 - Full export - 2026-10-30 to 2026-11-19
+
+**Goal:** Deliver the full export of player histories, with self-exclusions marked.
+
+**Participants:** Jurijs · **Track:** Data · **Status:** Done · **Outcome:** Continue
+
+**Work:**
+
+- Extracted the financial event history of 10,000 accounts from the operator database (Fundist), 1,000 of them self-excluded, as one chronological CSV per account ([ante-research#17][ante-research#17]).
+- Published the export in two packages on the [release][tsi-100-v1]: 5,468 accounts (348 self-excluded) on 2026-11-15 and 4,532 accounts (652 self-excluded) on 2026-11-19, each with a README, account currencies, a manifest, and checksums.
+- Documented the extraction approach and its later revisions in the [data extraction report][data-extraction-report].
+
+**Observations:**
+
+- Self-excluded accounts make up 10% of the export by design, far more than among all players.
+- Self-exclusions appear twice: as `selfexclusevOn` events in each account's history, and as an `SE` suffix on the file names of self-excluded accounts.
+- The source keeps real and bonus money separately with no single balance per event, and stores a bet and its win as separate actions linked only by the provider's round key.
+
+**Analysis and decisions:**
+
+- The export is complete enough to validate.
+
+**Next:** I4, where validation questions led to revised exports up to v4.
+
+**Cards:**
+
+- [ante-research#17][ante-research#17] Export a sample of player data with self-exclusion marked
+
+[ante-research#17]: <https://github.com/ante-rg/ante-research/issues/17>
+[tsi-100-v1]: <https://github.com/ante-rg/ante-research/releases/tag/tsi-100-v1>
+[data-extraction-report]: <https://github.com/ante-rg/data-preparation/blob/master/docs/data_extraction_report.md>
+
+### I4 - Validation and EDA - 2026-11-11 to 2026-11-25
+
+**Goal:** Make the full 10,000-account export usable and find out what it supports.
+
+**Participants:** Arturs, Jurijs · **Track:** Data · **Status:** Done · **Outcome:** Pivot
+
+**Work:**
+
+- Implemented validation and reported the provider questions it raised ([ante-research#32][ante-research#32]). Jurijs answered them in revised exports (v2 to v4), ending with v4 of both packages on 2026-11-23.
+- Ran exploratory analysis of activity, loss runs, deposits following losses, stake changes, and responses to significant wins ([ante-research#33][ante-research#33]).
+- Implemented initial feature extraction and piloted catch22 time series features, sequential pattern mining, and hidden Markov models ([ante-research#34][ante-research#34]).
+
+**Observations:**
+
+- Bonus amounts, technical rows, currencies, and withdrawals needed provider fixes. After v4, the balance is reliable only as a diagnostic.
+- Activity is sparse: in the first package, the median account was active on 4 days over a 92-day span.
+- Results depend noticeably on the session gap and on the width of calendar windows.
+
+**Analysis and decisions:**
+
+- Fixed calendar windows leave too little activity for many accounts.
+- Feature extraction moves to a session-based design: features of each session and of the change between consecutive sessions.
+- Outcomes are kept separate from the features.
+- The data is split into training, validation, and test sets by player.
+
+**Next:** I7. The progress was reviewed with the supervisor at the [2026-11-26 meeting](meetings/2026-11-26-data-engineering-progress.md).
+
+**Cards:**
+
+- [ante-research#32][ante-research#32] Implement Data Validation
+- [ante-research#33][ante-research#33] Exploratory Data Analysis
+
+[ante-research#32]: <https://github.com/ante-rg/ante-research/issues/32>
+[ante-research#33]: <https://github.com/ante-rg/ante-research/issues/33>
+[ante-research#34]: <https://github.com/ante-rg/ante-research/issues/34>
+
+### I5 - Review workflow - 2026-11-13 to 2026-11-25
+
+**Goal:** Serve interim scores until model artifacts exist, and let analysts review and record cases.
+
+**Participants:** Volodymyr · **Track:** Application · **Status:** Done · **Outcome:** Continue
+
+**Work:**
+
+- Built interim artifacts, scored with a single placeholder rule ("deposits over 2,000€ in 30 days"), to run the application on real behavior until model artifacts exist ([ante-app#30][ante-app#30]).
+- Added a validator that requires a score for every day ([ante-app#34][ante-app#34]).
+- Added authentication and audit logging ([ante-app#14][ante-app#14]).
+- Added saving and listing reviews, and a blind review mode ([ante-app#18][ante-app#18], [#19][ante-app#19]).
+- Added event ingest with per-brand API keys ([ante-app#20][ante-app#20]).
+- Added the operators screen and the "about the score" screen with the model card ([ante-app#23][ante-app#23], [#24][ante-app#24]).
+
+**Observations:**
+
+- The application serves interim scores end to end on the team server.
+- US1 (ranked review queue) was completed on 2026-11-25.
+
+**Analysis and decisions:**
+
+- The remaining application tasks need real model artifacts: the scorer, the contract test, the switch to real artifacts, and the demo runbook ([ante-app#21][ante-app#21], [#22][ante-app#22], [#25][ante-app#25], [#26][ante-app#26]).
+
+**Next:** The application track waits for the artifacts contract ([ante-research#31][ante-research#31]) and the first model.
+
+**Cards:**
+
+- [ante-app#14][ante-app#14] Authentication and audit middleware
+- [ante-app#18][ante-app#18] Reviews: save and list review outcomes
+- [ante-app#19][ante-app#19] Blind review mode
+- [ante-app#20][ante-app#20] Ingest endpoint with per-brand API keys
+- [ante-app#23][ante-app#23] Operators screen: compare the group's brands
+- [ante-app#24][ante-app#24] About the score screen and model card
+- [ante-app#30][ante-app#30] Baseline artifacts from the TSI-100 export
+- [ante-app#34][ante-app#34] Validator: require a score row for every day
+
+[ante-app#30]: <https://github.com/ante-rg/ante-app/issues/30>
+[ante-app#34]: <https://github.com/ante-rg/ante-app/issues/34>
+[ante-app#14]: <https://github.com/ante-rg/ante-app/issues/14>
+[ante-app#18]: <https://github.com/ante-rg/ante-app/issues/18>
+[ante-app#19]: <https://github.com/ante-rg/ante-app/issues/19>
+[ante-app#20]: <https://github.com/ante-rg/ante-app/issues/20>
+[ante-app#23]: <https://github.com/ante-rg/ante-app/issues/23>
+[ante-app#24]: <https://github.com/ante-rg/ante-app/issues/24>
+[ante-app#21]: <https://github.com/ante-rg/ante-app/issues/21>
+[ante-app#22]: <https://github.com/ante-rg/ante-app/issues/22>
+[ante-app#25]: <https://github.com/ante-rg/ante-app/issues/25>
+[ante-app#26]: <https://github.com/ante-rg/ante-app/issues/26>
+[ante-research#31]: <https://github.com/ante-rg/ante-research/issues/31>
+
+### I6 - Label exploration - 2026-11-22 to 2026-11-29
+
+**Question:** What can serve as an outcome for early warning, and what would an honest prediction cohort look like on the full export?
+
+**Participants:** Andrejs · **Track:** Research · **Status:** Done · **Outcome:** Continue
+
+**Work:**
+
+- Piloted synthetic PGSI labels from simulated interviews on five account histories ([ante-research#35][ante-research#35]).
+- Checked the data engineering handoff against its published checksums and selected tests ([ante-research#36][ante-research#36]).
+- Proposed a prediction cohort and evaluation protocol ([ante-research#37][ante-research#37]).
+- Checked on Training alone how many weekly cutoffs that cohort would yield ([ante-research#37][ante-research#37]).
+
+**Observations:**
+
+- The simulated interviews can be run and scored.
+- Adding play history did not change the total score in any of the five pairs.
+- All checksums matched, and all 47 selected tests passed.
+- The release suits retrospective feature comparison.
+- With weekly cutoffs and 7-day recency, Training yields 39,845 candidate account-weeks across 6,996 accounts.
+
+**Analysis and decisions:**
+
+- Synthetic labels stay out of the primary comparison, as a separate exploratory study.
+- The rule baseline ([#25][ante-research#25]) and the model comparison ([#11][ante-research#11]) wait for [#37][ante-research#37].
+- [#37][ante-research#37] must first fix the target, the cutoffs, and the inputs.
+
+**Next:** The evaluation protocol in [#37][ante-research#37], before any rule or model is scored.
+
+**Cards:**
+
+- [ante-research#35][ante-research#35] Test synthetic PGSI labels using repeated interviews across 150 player histories
+- [ante-research#36][ante-research#36] Check the data-preparation repository
+- [ante-research#37][ante-research#37] Define the v4 prediction cohort and verify self-exclusion follow-up
+
+[ante-research#35]: <https://github.com/ante-rg/ante-research/issues/35>
+[ante-research#36]: <https://github.com/ante-rg/ante-research/issues/36>
+[ante-research#37]: <https://github.com/ante-rg/ante-research/issues/37>
+[ante-research#25]: <https://github.com/ante-rg/ante-research/issues/25>
+[ante-research#11]: <https://github.com/ante-rg/ante-research/issues/11>
+
+### I7 - Session features - 2026-11-25 to 2026-11-29
+
+**Goal:** Produce a verified, session-based feature release for all 10,000 accounts and hand it over for modeling.
+
+**Participants:** Arturs, Jurijs · **Track:** Data · **Status:** Done · **Outcome:** Continue
+
+**Work:**
+
+- Built the session architecture: a new session starts after more than 60 minutes without rounds, deposits, or withdrawals.
+- Added eligible transitions between consecutive sessions.
+- Extracted five feature families: aggregated statistics, hand-crafted behavioral features, catch22, sequential patterns, and hidden Markov models.
+- Added 234 behavioral marker columns.
+- Fitted everything learned from the data (pattern vocabularies, models, and thresholds) on Training only.
+- Locked the account split: 7,000 Training, 1,500 Validation, and 1,500 Internal Test accounts.
+- Published the [data engineering report][data-engineering-report], the [data extraction report][data-extraction-report], and the [ML engineer handoff][ml-engineer-handoff] ([ante-research#34][ante-research#34], [#36][ante-research#36]).
+
+**Observations:**
+
+- The release covers 92,561 sessions and 81,197 eligible transitions.
+- Outcome tables are delivered separately from the features, per partition.
+
+**Analysis and decisions:**
+
+- Data engineering is complete.
+- Target definition, point-in-time inputs, and evaluation move to modeling (WP4).
+
+**Next:** Modeling and evaluation (WP4).
+
+**Cards:**
+
+- [ante-research#34][ante-research#34] Implement Initial Feature Engineering
+
+[data-engineering-report]: <https://github.com/ante-rg/data-preparation/blob/master/docs/data_engineering_report.md>
+[data-extraction-report]: <https://github.com/ante-rg/data-preparation/blob/master/docs/data_extraction_report.md>
+[ml-engineer-handoff]: <https://github.com/ante-rg/data-preparation/blob/master/docs/ml_engineer_handoff.md>
+[ante-research#34]: <https://github.com/ante-rg/ante-research/issues/34>
+[ante-research#36]: <https://github.com/ante-rg/ante-research/issues/36>
 
 ## Feedback and Decisions
 
-| ID  | Finding              | Source | Date | Affects | Status |
-| --- | -------------------- | ------ | ---- | ------- | ------ |
-| -   | No feedback recorded | -      | -    | -       | -      |
+| ID  | Finding                           | Source         | Date       | Affects     | Status    |
+| --- | --------------------------------- | -------------- | ---------- | ----------- | --------- |
+| F01 | Clarify the project's novelty     | Supervisor     | 2026-09-29 | Scope       | Addressed |
+| F02 | Display the current task owners   | Team           | 2026-10-26 | Board       | Addressed |
+| F03 | Adapt DDS to parallel work tracks | Process Expert | 2026-11-10 | Methodology | Addressed |
+
+### F01 - Clarify the project's novelty - 2026-09-29
+
+**Source:** Supervisor ([meeting note](meetings/2026-09-29-project-topic.md)) · **Owner:** Team · **Status:** Addressed
+
+**Affects:** Scope
+
+**Finding:** When the team presented the topic, the supervisor asked about the general steps planned and the novelty the project aims for.
+
+**Response:** The team placed the novelty in the decisions made when building such models (features, cleaning and transformation, model choice, and metrics), packaged as a reusable process.
+
+**Evidence:** [2026-10-06 meeting](meetings/2026-10-06-scope-and-roles.md), [project charter](project_charter.md).
+
+### F02 - Display the current task owners - 2026-10-26
+
+**Source:** Team ([meeting note](meetings/2026-10-26-kickoff-iteration-1.md)) · **Owner:** Daniils · **Status:** Addressed
+
+**Affects:** GitHub Project
+
+**Finding:** Members asked that the board show who is currently responsible for each task, including reviewers, and that each task link to its documents.
+
+**Response:** A task's assignees are changed to whoever is currently responsible for it, since GitHub offers no better way to show this, and tasks link their documents.
+
+**Evidence:** [2026-10-26 meeting](meetings/2026-10-26-kickoff-iteration-1.md).
+
+### F03 - Adapt DDS to parallel work tracks - 2026-11-10
+
+**Source:** Process Expert · **Owner:** Daniils · **Status:** Addressed
+
+**Affects:** [Methodology](methodology.md)
+
+**Finding:** The team found the Create → Observe → Analyze cycle to be a poor fit for tasks with clear steps and objectives (e.g., application development, data extraction). Furthermore, separation between roles naturally led to seperate overlapping work tracks instead of capability-based iterations owned by the entire team.
+
+**Response:**
+
+- Iterations attach to tasks rather than items. The backlog contains only starting points for discussion (e.g., hypotheses, questions, user stories).
+- The DDS-style Create → Observe → Analyze cycle applies only to research items and experimental work; other tasks state a "done when" and evidence.
+- An iteration may belong to one track and overlap with others. It ends when its goal is reached, with an artifact, a decision, or new backlog items.
+
+**Evidence:** [Methodology](methodology.md).
+
+> [!NOTE]
+> The process was discussed internally by the team members and adjusted during I1 with the Process Expert's approval, but only formally documented in the project methodology on 2026-12-11.
+
+<!--
+Copy this block for each iteration, newest at the bottom.
+
+### I<n> - <Short title> - YYYY-MM-DD to YYYY-MM-DD
+
+**Question:** or **Goal:** What this iteration answers or delivers, in full.
+
+**Participants:** ... · **Track:** Team | Application | Data | Research · **Status:** In progress | Done · **Outcome:** Continue | Pivot | Stop
+
+**Work:**
+
+- What was built, run, or written, with links to the tasks and evidence.
+
+**Observations:**
+
+- What was observed, with links to commits, tests, or analysis.
+
+**Analysis and decisions:**
+
+- What the observations mean, how confident we are, and what was decided.
+
+**Next:** The iterations or backlog items this leads to (#15, #16).
+
+**Cards:**
+
+- [repo#n][repo#n] Title of each card in this iteration
+
+[repo#n]: <https://github.com/ante-rg/repo/issues/n>
+-->
 
 <!--
 Copy this block for each piece of feedback.
 
-### F01 - <Short finding> - YYYY-MM-DD
+### F<n> - <Short finding> - YYYY-MM-DD
 
-**Source:** Iteration review | Retrospective | Supervisor | Reviewer ([meeting note](meetings/YYYY-MM-DD-topic.md)) · **Owner:** ... · **Status:** Open | Addressed | Declined
-**Affects:** I02, #22
+**Source:** Iteration review | Supervisor | Team | Process Expert · **Owner:** ... · **Status:** Open | Addressed | Declined
+
+**Affects:** Which iterations, tasks, files, etc.
 
 **Finding:** What was said and by whom (by role if needed).
 
-**Team response:** What we changed, or why we chose not to.
+**Response:** What we changed, or why we chose not to.
 
 **Evidence:** Links showing the response was carried out.
 -->
