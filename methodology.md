@@ -117,27 +117,26 @@ The work is split into repositories by concern, each mostly owned by one track. 
 
 ### Fields
 
-| Field        | Applies to         | Description                                                           |
-| ------------ | ------------------ | --------------------------------------------------------------------- |
-| Status       | Items, Tasks       | `Backlog` / `In Progress` / `Done`                                    |
-| Work Package | Tasks              | The work package the task belongs to (WP1-WP6)                        |
-| Iteration    | Tasks              | The iteration the task belongs to (Iteration 0, Iteration 1, etc.)    |
-| Value        | Items              | `Very low` / `Low` / `Medium` / `High` / `Very high`                  |
-| Effort       | Items              | `XS` / `S` / `M` / `L` / `XL`                                         |
-| Probability  | Items              | `Very unlikely` / `Unlikely` / `Even odds` / `Likely` / `Very likely` |
-| Phase        | Tasks (Research)   | `Create` / `Observe` / `Analyze`                                      |
-| Outcome      | Items (Hypotheses) | `Supported` / `Rejected` / `Inconclusive`                             |
-| Target date  | Items, Tasks       | Deadline (optional)                                                   |
+| Field        | Applies to         | Description                                                        |
+| ------------ | ------------------ | ------------------------------------------------------------------ |
+| Status       | Items, Tasks       | `Backlog` / `In Progress` / `Done`                                 |
+| Work Package | Tasks              | The work package the task belongs to (WP1-WP6)                     |
+| Iteration    | Tasks              | The iteration the task belongs to (Iteration 0, Iteration 1, etc.) |
+| Phase        | Tasks (Research)   | `Create` / `Observe` / `Analyze`                                   |
+| Outcome      | Items (Hypotheses) | `Supported` / `Rejected` / `Inconclusive`                          |
+| Target date  | Items, Tasks       | Deadline (optional)                                                |
+
+While DDS also defines **value**, **effort**, and **probability of success** estimates for backlog prioritization, we deliberately omit them because items and tasks are prioritized continuously by the team based on capability, not by the Product Owner.
 
 ### Views
 
-| View               | Shows                                                                               | Used for                           |
-| ------------------ | ----------------------------------------------------------------------------------- | ---------------------------------- |
-| **Backlog**        | Open items, with their assignee, sub-issue progress, value, effort, and probability | Strategic planning                 |
-| **Item Breakdown** | All tasks grouped by parent item and sorted by phase, with status and repository    | Planning iterations                |
-| **Task Board**     | Board of all tasks by status, in one lane per parent item                           | Tracking the work being done       |
-| **Work Packages**  | All tasks grouped by work package, with status and iteration                        | Tracking progress against the plan |
-| **My Tasks**       | Your open tasks, with status, iteration, phase, work package, and target date       | Tracking your own work             |
+| View               | Shows                                                                            | Used for                           |
+| ------------------ | -------------------------------------------------------------------------------- | ---------------------------------- |
+| **Backlog**        | Open items, with their assignee and sub-issue progress                           | Strategic planning                 |
+| **Item Breakdown** | All tasks grouped by parent item and sorted by phase, with status and repository | Planning iterations                |
+| **Task Board**     | Board of all tasks by status, in one lane per parent item                        | Tracking the work being done       |
+| **Work Packages**  | All tasks grouped by work package, with status and iteration                     | Tracking progress against the plan |
+| **My Tasks**       | Your open tasks, with status, iteration, phase, work package, and target date    | Tracking your own work             |
 
 ### Item Types
 
