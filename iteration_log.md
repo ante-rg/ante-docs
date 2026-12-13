@@ -3,7 +3,7 @@
 This log records the project iterations and any received feedback.
 
 - **Log Owner:** Daniils
-- **Last Updated:** 2026-12-11
+- **Last Updated:** 2026-12-14
 - **Update Frequency:** When an iteration ends; after each review
 
 ## Iterations
@@ -18,6 +18,7 @@ This log records the project iterations and any received feedback.
 | I5 | Serve interim scores and add the review workflow              | Application    | 2026-11-13 | 2026-11-25 | Continue |
 | I6 | Explore candidate labels and an evaluation cohort             | Research       | 2026-11-22 | 2026-11-29 | Continue |
 | I7 | Build session-based features and hand them over               | Data           | 2026-11-25 | 2026-11-29 | Continue |
+| I8 | Write the prediction protocol and build the weekly snapshots  | Research       | 2026-11-30 | 2026-12-14 | Continue |
 
 ### I0 - Inception - 2026-09-29 to 2026-10-26
 
@@ -362,6 +363,55 @@ This log records the project iterations and any received feedback.
 [ml-engineer-handoff]: <https://github.com/ante-rg/data-preparation/blob/master/docs/ml_engineer_handoff.md>
 [ante-research#34]: <https://github.com/ante-rg/ante-research/issues/34>
 [ante-research#36]: <https://github.com/ante-rg/ante-research/issues/36>
+
+### I8 - Prediction protocol and snapshots - 2026-11-30 to 2026-12-14
+
+**Goal:** Fix the prediction task before any rule or model is scored, build the weekly account-week tables that every method uses, and check that they are sound and free of leaks.
+
+**Participants:** Daniils, building on Andrejs's design in [#37][ante-research#37] · **Track:** Research · **Status:** Done · **Outcome:** Continue
+
+**Work:**
+
+- Pinned the dependencies and added a reader for the verified data-preparation release that checks its checksums ([ante-research#37][ante-research#37]).
+- Wrote the [prediction protocol][protocol] (D4.1): weekly cutoffs, eligibility, the 30-day self-exclusion label, the input contract, review capacity, endpoints, comparisons, diagnostics, and the method lifecycle ([#38][ante-research#38]).
+- Built the weekly snapshot tables of all three partitions, and checked them against the protocol by recomputing their rows, labels, and features independently ([#39][ante-research#39]).
+- Described the Training cohort and feature coverage in the [cohort report][training-cohort] ([#40][ante-research#40]).
+
+**Observations:**
+
+- Training has 35,276 eligible account-weeks from 6,636 accounts, with 439 positive rows at 30 days. Of 696 first activations, 257 are catchable (151 at least 7 days ahead), and 152 of those have only one counted cutoff.
+- The independent recomputation of all 126.7 million Training feature cells found 0 mismatches, and the Internal Test table carries no labels.
+- No input tracks the calendar: the largest |rho| with the cutoff date is 0.259.
+- The `chg_few_ref` flags and the null pattern of `chg` encode history length, which makes them a tenure proxy.
+- Only 2,258 of the 3,592 input columns are distinct: 1,334 duplicate another column, 167 are all-null, and 248 are constant.
+- Histories are sparse: 52.2% of rows have fewer than 5 earlier sessions, and 73.0% have a single session in the last 7 days.
+
+**Analysis and decisions:**
+
+- The protocol is method-agnostic. Each rule and model is defined in its own document, registered before it is scored.
+- The snapshots are fit for scoring and are used as built, with no rebuild.
+- The history-length inputs stay, disclosed as protocol section 4 allows. The tenure bands and the negative control test their effect, and a descriptive model without them is added.
+- Redundant columns are dropped in a preprocessing step fit on Training only.
+- [#25][ante-research#25] and [#11][ante-research#11] can proceed.
+
+**Next:** The exploratory hypothesis tests ([#2][ante-research#2] to [#6][ante-research#6]).
+
+**Cards:**
+
+- [ante-research#38][ante-research#38] Write and lock the prediction protocol (D4.1)
+- [ante-research#39][ante-research#39] Build and verify the weekly snapshot tables
+- [ante-research#40][ante-research#40] Describe the Training cohort and feature coverage
+
+[protocol]: <https://github.com/ante-rg/ante-research/blob/main/docs/prediction-protocol.md>
+[training-cohort]: <https://github.com/ante-rg/ante-research/blob/main/reports/training-cohort.md>
+[ante-research#37]: <https://github.com/ante-rg/ante-research/issues/37>
+[ante-research#38]: <https://github.com/ante-rg/ante-research/issues/38>
+[ante-research#39]: <https://github.com/ante-rg/ante-research/issues/39>
+[ante-research#40]: <https://github.com/ante-rg/ante-research/issues/40>
+[ante-research#2]: <https://github.com/ante-rg/ante-research/issues/2>
+[ante-research#6]: <https://github.com/ante-rg/ante-research/issues/6>
+[ante-research#25]: <https://github.com/ante-rg/ante-research/issues/25>
+[ante-research#11]: <https://github.com/ante-rg/ante-research/issues/11>
 
 ## Feedback and Decisions
 
