@@ -19,6 +19,7 @@ This log records the project iterations and any received feedback.
 | I6 | Explore candidate labels and an evaluation cohort             | Research       | 2026-11-22 | 2026-11-29 | Continue |
 | I7 | Build session-based features and hand them over               | Data           | 2026-11-25 | 2026-11-29 | Continue |
 | I8 | Write the prediction protocol and build the weekly snapshots  | Research       | 2026-11-30 | 2026-12-14 | Continue |
+| I9 | Pre-register, run, and decide the exploratory tests           | Research       | 2026-12-13 | 2026-12-14 | Continue |
 
 ### I0 - Inception - 2026-09-29 to 2026-10-26
 
@@ -412,6 +413,53 @@ This log records the project iterations and any received feedback.
 [ante-research#6]: <https://github.com/ante-rg/ante-research/issues/6>
 [ante-research#25]: <https://github.com/ante-rg/ante-research/issues/25>
 [ante-research#11]: <https://github.com/ante-rg/ante-research/issues/11>
+
+### I9 - Exploratory hypothesis tests - 2026-12-13 to 2026-12-14
+
+**Question:** Are the behaviors of H1 to H5 more pronounced in the weeks before a player's first self-exclusion?
+
+**Participants:** Daniils · **Track:** Research · **Status:** Done · **Outcome:** Continue
+
+**Work:**
+
+- Pre-registered the [test design][hypothesis-tests] ([#41][ante-research#41]): one primary column per hypothesis, the within-week AUC of the weeks before self-exclusion against weeks of never-SE accounts, account-bootstrap BCa intervals, Holm over the four primaries, and a cohort check against self-excluders' weeks more than 90 days before activation. H4 was excluded: the data carries only UTC timestamps, so a local night is not defined.
+- Ran the tests on Training and wrote the [report][exploratory-tests] ([#42][ante-research#42]).
+- Registered and ran descriptive [follow-up checks][exploratory-follow-up] of how the outcomes can be read: tenure, within-account change, overlap among the primaries, and restricted comparisons.
+- Checked the code against the design, recomputed the primary statistics independently, and recorded the outcomes on [#2][ante-research#2], [#3][ante-research#3], [#4][ante-research#4], and [#6][ante-research#6] ([#43][ante-research#43]).
+
+**Observations:**
+
+- H1, H2, H3 (stake variability), and H5 are Supported (exploratory). Their AUCs are 0.683, 0.791, 0.594, and 0.654, each above its cohort check (`D` from 0.069 to 0.129), with Holm-adjusted p = 0.002.
+- The code conforms to the design, and the independent recomputation matched every primary value exactly.
+- Tenure does not explain the cohort check: `D` stays above 0 for every primary with tenure-band strata.
+- No primary rises within a player before self-exclusion (within-account AUC 0.37 to 0.50), and stake variability falls.
+- Much of the difference is participation: 78% of the weeks before self-exclusion have a deposit, against 29% of never-SE weeks. Among weeks with a deposit and a real-money losing run, `D` for H1 and H2 no longer excludes 0. H3 and H5 keep a difference there, but H5's disappears among weeks with the same number of sessions.
+- Stake level is as high months before self-exclusion as just before it (`D` 0.003), so it marks the player rather than the time before self-exclusion.
+
+**Analysis and decisions:**
+
+- The outcomes show that players close to self-exclusion differ from other players, mainly in whether they deposit and play with real money. They do not show that behavior escalates before self-exclusion. The results are exploratory, on Training only, and cover the 257 catchable cases.
+- As the design fixes, the column sets of H1, H2, H3, and H5 enter the descriptive H-feature models. These sets largely carry one participation signal rather than four separate behaviors.
+- H4 is closed as not testable with the available data.
+
+**Next:** Baselines and modeling.
+
+**Cards:**
+
+- [ante-research#41][ante-research#41] Pre-register the exploratory Training tests of H1 to H5
+- [ante-research#42][ante-research#42] Run the exploratory Training tests of H1, H2, H3, and H5
+- [ante-research#43][ante-research#43] Set the exploratory outcomes of H1, H2, H3, and H5
+
+[hypothesis-tests]: <https://github.com/ante-rg/ante-research/blob/main/docs/exploratory-hypothesis-tests.md>
+[exploratory-tests]: <https://github.com/ante-rg/ante-research/blob/main/reports/exploratory-tests.md>
+[exploratory-follow-up]: <https://github.com/ante-rg/ante-research/blob/main/reports/exploratory-follow-up.md>
+[ante-research#2]: <https://github.com/ante-rg/ante-research/issues/2>
+[ante-research#3]: <https://github.com/ante-rg/ante-research/issues/3>
+[ante-research#4]: <https://github.com/ante-rg/ante-research/issues/4>
+[ante-research#6]: <https://github.com/ante-rg/ante-research/issues/6>
+[ante-research#41]: <https://github.com/ante-rg/ante-research/issues/41>
+[ante-research#42]: <https://github.com/ante-rg/ante-research/issues/42>
+[ante-research#43]: <https://github.com/ante-rg/ante-research/issues/43>
 
 ## Feedback and Decisions
 
