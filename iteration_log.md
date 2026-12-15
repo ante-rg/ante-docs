@@ -3,23 +3,24 @@
 This log records the project iterations and any received feedback.
 
 - **Log Owner:** Daniils
-- **Last Updated:** 2026-12-14
+- **Last Updated:** 2026-12-15
 - **Update Frequency:** When an iteration ends; after each review
 
 ## Iterations
 
-| ID | Purpose                                                       | Track          | Start      | End        | Outcome  |
-| -- | ------------------------------------------------------------- | -------------- | ---------- | ---------- | -------- |
-| I0 | Choose the topic, scope, and process, and submit the proposal | Team           | 2026-09-29 | 2026-10-26 | Continue |
-| I1 | Set up the application and build a walking skeleton           | Application    | 2026-10-20 | 2026-11-16 | Continue |
-| I2 | Assess the sample fields and agree on the full export         | Data, Research | 2026-10-26 | 2026-10-29 | Continue |
-| I3 | Extract and deliver the full export                           | Data           | 2026-10-30 | 2026-11-19 | Continue |
-| I4 | Validate and explore the full export, and pilot features      | Data           | 2026-11-11 | 2026-11-25 | Pivot    |
-| I5 | Serve interim scores and add the review workflow              | Application    | 2026-11-13 | 2026-11-25 | Continue |
-| I6 | Explore candidate labels and an evaluation cohort             | Research       | 2026-11-22 | 2026-11-29 | Continue |
-| I7 | Build session-based features and hand them over               | Data           | 2026-11-25 | 2026-11-29 | Continue |
-| I8 | Write the prediction protocol and build the weekly snapshots  | Research       | 2026-11-30 | 2026-12-14 | Continue |
-| I9 | Pre-register, run, and decide the exploratory tests           | Research       | 2026-12-13 | 2026-12-14 | Continue |
+| ID  | Purpose                                                       | Track          | Start      | End        | Outcome  |
+| --- | ------------------------------------------------------------- | -------------- | ---------- | ---------- | -------- |
+| I0  | Choose the topic, scope, and process, and submit the proposal | Team           | 2026-09-29 | 2026-10-26 | Continue |
+| I1  | Set up the application and build a walking skeleton           | Application    | 2026-10-20 | 2026-11-16 | Continue |
+| I2  | Assess the sample fields and agree on the full export         | Data, Research | 2026-10-26 | 2026-10-29 | Continue |
+| I3  | Extract and deliver the full export                           | Data           | 2026-10-30 | 2026-11-19 | Continue |
+| I4  | Validate and explore the full export, and pilot features      | Data           | 2026-11-11 | 2026-11-25 | Pivot    |
+| I5  | Serve interim scores and add the review workflow              | Application    | 2026-11-13 | 2026-11-25 | Continue |
+| I6  | Explore candidate labels and an evaluation cohort             | Research       | 2026-11-22 | 2026-11-29 | Continue |
+| I7  | Build session-based features and hand them over               | Data           | 2026-11-25 | 2026-11-29 | Continue |
+| I8  | Write the prediction protocol and build the weekly snapshots  | Research       | 2026-11-30 | 2026-12-14 | Continue |
+| I9  | Pre-register, run, and decide the exploratory tests           | Research       | 2026-12-13 | 2026-12-14 | Continue |
+| I10 | Build the evaluation harness and freeze the baselines         | Research       | 2026-12-14 | 2026-12-15 | Continue |
 
 ### I0 - Inception - 2026-09-29 to 2026-10-26
 
@@ -460,6 +461,46 @@ This log records the project iterations and any received feedback.
 [ante-research#41]: <https://github.com/ante-rg/ante-research/issues/41>
 [ante-research#42]: <https://github.com/ante-rg/ante-research/issues/42>
 [ante-research#43]: <https://github.com/ante-rg/ante-research/issues/43>
+
+### I10 - Evaluation harness and baselines - 2026-12-14 to 2026-12-15
+
+**Goal:** Build one evaluator that computes every metric of the prediction protocol for any method, then register, score, and freeze the baselines that every later method is compared with.
+
+**Participants:** Daniils · **Track:** Research · **Status:** Done · **Outcome:** Continue
+
+**Work:**
+
+- Built the evaluation harness ([#48][ante-research#48]): queues per project and week with fractional capacity and shared ties, endpoints A and B, the lead-time curve, recall, precision, PR-AUC, ROC-AUC, the negative control, and the sensitivities, with paired account-bootstrap BCa intervals. Checked it on Training in the [harness checks report][harness-checks].
+- Registered the [three baselines][baselines] before scoring any of them ([#49][ante-research#49]): random ranking, activity volume, and a rule that counts three behavioral markers (deposit after a loss, stake increase, and long session) in the past week.
+- Scored the baselines on Training and Validation at 5% and 20% capacity, and wrote the [baselines report][baselines-report]. Internal Test rows were scored without labels, only to check the firing rates. The report publishes the hashes of the rule definitions and configuration, which freezes the baselines.
+
+**Observations:**
+
+- All 29 harness checks pass: the counts match the Training cohort flow, the catchable cases match the protocol, random ranking matches its analytic values, and oracle-like scores reach their maxima. An independent recomputation of the endpoints on Training and Validation agreed to within 1e-15.
+- A pure cohort recognizer reaches A = 0.726 at 5% on this case-control sample, which is why the negative control and the 2026-only window are reported for every method.
+- On Training, the marker rule reaches A at 5% of 0.342, against 0.200 for activity volume and 0.083 for random ranking. It beats both on every endpoint (against activity volume, A at 5%: +0.142 [0.099, 0.188]).
+- On Validation, the marker rule reaches A at 5% of 0.250, against 0.205 and 0.081. Its lead over activity volume is within the interval at 5% (+0.046 [-0.041, 0.115]) but clear at 20% (+0.144 [0.045, 0.256]).
+- The marker rule's negative-control AUC is 0.629 on Training (0.601 on Validation), so part of what it ranks is the sampled cohort rather than the weeks just before self-exclusion. Activity volume stays close to 0.5.
+- The marker rule has only 4 distinct scores, so much of each queue is filled by sharing ties at the capacity boundary. Its "2 or more markers" operating point alerts on 8.9% of Training rows, with A of 0.521.
+
+**Analysis and decisions:**
+
+- The harness is the single evaluator for every method, and its results are trusted as computed.
+- The three baselines are frozen as registered. The marker rule is the reference a learned model should at least beat.
+- Validation selects nothing for the baselines, since they have no settings to choose.
+
+**Next:** Fit and tune learned models.
+
+**Cards:**
+
+- [ante-research#48][ante-research#48] Implement the evaluation harness
+- [ante-research#49][ante-research#49] Register, implement, score, and freeze the baselines
+
+[harness-checks]: <https://github.com/ante-rg/ante-research/blob/main/reports/harness-checks.md>
+[baselines]: <https://github.com/ante-rg/ante-research/blob/main/docs/baselines.md>
+[baselines-report]: <https://github.com/ante-rg/ante-research/blob/main/reports/baselines.md>
+[ante-research#48]: <https://github.com/ante-rg/ante-research/issues/48>
+[ante-research#49]: <https://github.com/ante-rg/ante-research/issues/49>
 
 ## Feedback and Decisions
 
