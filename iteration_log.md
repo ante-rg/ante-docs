@@ -21,6 +21,7 @@ This log records the project iterations and any received feedback.
 | I8  | Write the prediction protocol and build the weekly snapshots  | Research       | 2026-11-30 | 2026-12-14 | Continue |
 | I9  | Pre-register, run, and decide the exploratory tests           | Research       | 2026-12-13 | 2026-12-14 | Continue |
 | I10 | Build the evaluation harness and freeze the baselines         | Research       | 2026-12-14 | 2026-12-15 | Continue |
+| I11 | Fit and tune logistic regression and LightGBM                 | Research       | 2026-12-15 | 2026-12-15 | Continue |
 
 ### I0 - Inception - 2026-09-29 to 2026-10-26
 
@@ -501,6 +502,52 @@ This log records the project iterations and any received feedback.
 [baselines-report]: <https://github.com/ante-rg/ante-research/blob/main/reports/baselines.md>
 [ante-research#48]: <https://github.com/ante-rg/ante-research/issues/48>
 [ante-research#49]: <https://github.com/ante-rg/ante-research/issues/49>
+
+### I11 - Logistic regression and LightGBM - 2026-12-15 to 2026-12-15
+
+**Goal:** Fit and tune the first two learned models, find out which inputs their results depend on, and test whether gradient boosting beats the marker rule (H6).
+
+**Participants:** Daniils · **Track:** Research · **Status:** Done · **Outcome:** Continue
+
+**Work:**
+
+- Registered [logistic regression][model-logistic-regression] and [LightGBM][model-lightgbm] on the F0 and F1 features, fit them on Training, and selected each model's setting on Validation ([#50][ante-research#50]). Every setting's results are in the [Validation grid report][validation-grid].
+- Fit four descriptive [variants][model-variants] of both models with fewer inputs: without the history-length columns, F0 only, F1 only, and only the columns of the Supported hypotheses ([#52][ante-research#52], [report][model-variants-report]).
+- Defined a [cross-validation on Training][cross-validation] that later methods can reuse, and tested [H6][h6-comparison] with it ([#54][ante-research#54], [report][h6-report]).
+
+**Observations:**
+
+- On Validation, LightGBM reaches A at 5% of 0.252, against 0.250 for the marker rule and 0.214 for logistic regression. At 20%, it reaches 0.712, against 0.622 and 0.565.
+- Fewer inputs do about as well. LightGBM on the 1,165 hypothesis columns, or on F0 alone, is close to or above the model on all 3,592 columns. Logistic regression ranks better with fewer inputs (ROC-AUC of 0.680 to 0.748, against 0.584).
+- H6 is Inconclusive (exploratory). In cross-validation, LightGBM's A at 5% is 0.032 [-0.037, 0.104] above the marker rule's. In the 2026-only window, the two are practically equal (0.414 and 0.407).
+- LightGBM recognizes the sampled self-exclusion cohort much more strongly than the marker rule: its negative-control AUC is 0.127 higher, above the limit of 0.05. Removing the history-length columns doesn't change this.
+
+**Analysis and decisions:**
+
+- At 5% capacity, neither model has a clear advantage over three simple markers. LightGBM ranks accounts better overall (ROC-AUC of 0.840, against 0.725), but part of that comes from recognizing how the sample was drawn.
+- Logistic regression and LightGBM are the first models tried, not the final choice. LightGBM stays a candidate. A later method should improve recall at 5% without recognizing the cohort more strongly.
+- H6 was moved from Internal Test to cross-validation on Training before it was run. Internal Test is kept for one final evaluation of the selected model. The conditions of H6 stayed the same, but the models' Validation results and an earlier cross-validation were already known, so its outcome is exploratory.
+- The variants select nothing. An earlier version of them had been scored on Validation before they were registered, and Validation has only 60 catchable cases, so their differences are optimistic.
+
+**Next:** Try other methods and features.
+
+**Cards:**
+
+- [ante-research#50][ante-research#50] Fit and tune logistic regression and LightGBM on F0+F1
+- [ante-research#52][ante-research#52] Register and fit descriptive variants of logistic regression and LightGBM
+- [ante-research#54][ante-research#54] Test H6 on Training by cross-validation
+
+[model-logistic-regression]: <https://github.com/ante-rg/ante-research/blob/main/docs/model-logistic-regression.md>
+[model-lightgbm]: <https://github.com/ante-rg/ante-research/blob/main/docs/model-lightgbm.md>
+[validation-grid]: <https://github.com/ante-rg/ante-research/blob/main/reports/validation-grid.md>
+[model-variants]: <https://github.com/ante-rg/ante-research/blob/main/docs/model-variants.md>
+[model-variants-report]: <https://github.com/ante-rg/ante-research/blob/main/reports/model-variants.md>
+[cross-validation]: <https://github.com/ante-rg/ante-research/blob/main/docs/cross-validation.md>
+[h6-comparison]: <https://github.com/ante-rg/ante-research/blob/main/docs/h6-comparison.md>
+[h6-report]: <https://github.com/ante-rg/ante-research/blob/main/reports/h6-comparison.md>
+[ante-research#50]: <https://github.com/ante-rg/ante-research/issues/50>
+[ante-research#52]: <https://github.com/ante-rg/ante-research/issues/52>
+[ante-research#54]: <https://github.com/ante-rg/ante-research/issues/54>
 
 ## Feedback and Decisions
 
