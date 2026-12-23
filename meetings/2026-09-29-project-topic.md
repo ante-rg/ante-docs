@@ -42,6 +42,6 @@ Choose a project topic that interests all five members, and check the idea with 
 
 ## Risks and Feedback
 
-- **Label reliability.** Self-exclusion, and possibly other available signals, may not reliably indicate harm. Raised by the team during the discussion. Tracked as [R02 - No trustworthy harm proxy](../risk_register.md#r02---no-trustworthy-harm-proxy----16).
-- **Single data source.** The topic depends on one operator's data, provided through one member. Tracked as [R01 - No permitted player data](../risk_register.md#r01---no-permitted-player-data----15).
+- **Label reliability.** Self-exclusion, and possibly other available signals, may not reliably indicate harm. Raised by the team during the discussion. Tracked as [R02 - No trustworthy harm proxy](../risk_register.md#r02---no-trustworthy-harm-proxy).
+- **Single data source.** The topic depends on one operator's data, provided through one member. Tracked as [R01 - No permitted player data](../risk_register.md#r01---no-permitted-player-data).
 - **Supervisor feedback.** Before the meeting ended, the team presented the idea to the supervisor, who asked about the general steps the team plans to take and the novelty it is aiming for. The team suggested that the novelty may lie in the decisions made when training such models (which features are needed, how the data should be cleaned and transformed, which kinds of model suit the problem, and which metrics to evaluate), packaged as a reusable "framework" that other operators could apply to their own data.

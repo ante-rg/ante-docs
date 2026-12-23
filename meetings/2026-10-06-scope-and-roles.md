@@ -41,6 +41,6 @@ Review the de-identified transaction sample that Jurijs agreed to share at the [
 
 ## Risks and Feedback
 
-- **No labels in the sample.** Without harm-related indicators, no outcome can be labeled or evaluated. This depends on the extended sample. Tracked as [R02 - No trustworthy harm proxy](../risk_register.md#r02---no-trustworthy-harm-proxy----16).
-- **Data scope not yet fixed.** What the extended sample will contain depends on the team agreeing on what to request. Tracked as [R01 - No permitted player data](../risk_register.md#r01---no-permitted-player-data----15).
+- **No labels in the sample.** Without harm-related indicators, no outcome can be labeled or evaluated. This depends on the extended sample. Tracked as [R02 - No trustworthy harm proxy](../risk_register.md#r02---no-trustworthy-harm-proxy).
+- **Data scope not yet fixed.** What the extended sample will contain depends on the team agreeing on what to request. Tracked as [R01 - No permitted player data](../risk_register.md#r01---no-permitted-player-data).
 - **Supervisor feedback.** The supervisor recommended DDS as the project methodology, and the team adopted it.

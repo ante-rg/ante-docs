@@ -34,5 +34,5 @@ Short progress check within the first iteration, as agreed at the [2026-10-26 me
 
 ## Risks and Feedback
 
-- **Timestamp and balance semantics.** It is not yet clear whether timestamps reflect when the player acted and how the balance is calculated, which affects features such as deposit chasing. Related to [R05 - Misleading interpretation](../risk_register.md#r05---misleading-interpretation----9).
+- **Timestamp and balance semantics.** It is not yet clear whether timestamps reflect when the player acted and how the balance is calculated, which affects features such as deposit chasing. Related to [R05 - Misleading interpretation](../risk_register.md#r05---misleading-interpretation).
 - **Unvalidated thresholds.** The literature supports the general behavioral markers but not the specific thresholds in the hypotheses. Raised by Andrejs. Addressed for now by simplifying the hypotheses.

@@ -88,4 +88,4 @@ Work is delivered in four Product Increments (20 Oct - 15 Dec 2026). Each increm
 
 - **Process.** The team uses a process adapted from Data Driven Scrum, as described in the [methodology](methodology.md).
 - **Meetings.** Notes and decisions are kept in [meeting notes](meetings/README.md) in this repository.
-- **Risks.** The [risk register](risk_register.md) is reviewed weekly, at each iteration review.
+- **Risks.** The [risk register](risk_register.md) is reviewed at team reviews, and updated whenever a risk changes.

@@ -32,4 +32,4 @@ No new decisions were made. The meeting was a progress update, and the changes A
 
 ## Risks and Feedback
 
-- **Sparse activity.** Most players are active on only a few days, which limits how much behavior can be observed before an outcome. Raised by Arturs. Not yet in the [risk register](../risk_register.md).
+- **Sparse activity.** Most players are active on only a few days, which limits how much behavior can be observed before an outcome. Raised by Arturs. Tracked as [R11 - Too few cases to compare methods](../risk_register.md#r11---too-few-cases-to-compare-methods).

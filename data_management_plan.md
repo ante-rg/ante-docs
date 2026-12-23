@@ -1,6 +1,6 @@
 # Ante Data Management Plan
 
-This document records which data the project uses, on what basis, how it is stored, who can access it, and when it is deleted. It implements the mitigations of [R01](risk_register.md#r01---no-permitted-player-data----15), [R04](risk_register.md#r04---privacy-exposure----10), [R08](risk_register.md#r08---automated-decisions-about-players----4), and [R09](risk_register.md#r09---scores-used-for-other-purposes----8).
+This document records which data the project uses, on what basis, how it is stored, who can access it, and when it is deleted. It implements the mitigations of [R01](risk_register.md#r01---no-permitted-player-data), [R04](risk_register.md#r04---privacy-exposure), [R08](risk_register.md#r08---automated-decisions-about-players), and [R09](risk_register.md#r09---scores-used-for-other-purposes).
 
 - **Plan Owner:** Jurijs
 - **Status:** v2
